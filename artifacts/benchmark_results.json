@@ -1,0 +1,105 @@
+{
+  "n_patients": 1200,
+  "event_rate": 0.6225,
+  "n_splits": 5,
+  "patient_overlap": 0,
+  "longitudinal_audit": {
+    "kept_rows": 4800,
+    "dropped_post_landmark": 269,
+    "dropped_missing_day": 0
+  },
+  "n_raw_features": 15,
+  "n_engineered_features": 107,
+  "dropped_constant_features": [
+    "L99_ECOG_count",
+    "L99_LAB_MARK_count",
+    "L99_QOL_GLOBAL_count",
+    "L99_VS_WEIGHT_count",
+    "LAB_DAYS_SPAN",
+    "THERAPY5",
+    "ecog_last_missing",
+    "lab_mark_base_missing",
+    "lab_mark_last_missing",
+    "qol_global_last_missing",
+    "tumor_stage_missing"
+  ],
+  "domain_shift_flagged": {
+    "THERAPY5": [
+      "zero_in_train_active_in_test",
+      "mean_shift"
+    ]
+  },
+  "before_raw_baseline": {
+    "c_index": 0.6684985464988626,
+    "domain_stratified_c_index": 0.6626796943308586,
+    "per_study_c_index": {
+      "1": 0.6528828877878804,
+      "2": 0.6724765008738368
+    },
+    "per_study_counts": {
+      "1": 336,
+      "2": 864
+    },
+    "horizon_known_n": 918,
+    "roc_auc": 0.7209342560553633,
+    "pr_auc": 0.7560980549616276,
+    "ece": 0.13628228395583408,
+    "ipcw_brier": 0.23645713653403894,
+    "ibs_180_730": 0.21505034375356688,
+    "fold_c_index_mean": 0.6702539946108181,
+    "fold_c_index_std": 0.01306913599981418
+  },
+  "after_cox_only": {
+    "c_index": 0.7434372886714736,
+    "domain_stratified_c_index": 0.7373247821114356,
+    "per_study_c_index": {
+      "1": 0.7225186475744542,
+      "2": 0.752130916648417
+    },
+    "per_study_counts": {
+      "1": 336,
+      "2": 864
+    },
+    "horizon_known_n": 918,
+    "roc_auc": 0.8310409457900807,
+    "pr_auc": 0.8638776146299023,
+    "ece": 0.04741019025062119,
+    "ipcw_brier": 0.1699666049881883,
+    "ibs_180_730": 0.14764645889877864
+  },
+  "after_calibrated_ensemble": {
+    "c_index": 0.7439883895558698,
+    "domain_stratified_c_index": 0.7376012220381665,
+    "per_study_c_index": {
+      "1": 0.7228997658844667,
+      "2": 0.7523026781918662
+    },
+    "per_study_counts": {
+      "1": 336,
+      "2": 864
+    },
+    "horizon_known_n": 918,
+    "roc_auc": 0.8327758554402153,
+    "pr_auc": 0.8644007218646974,
+    "ece": 0.033619980741398346,
+    "ipcw_brier": 0.17069393358921905,
+    "isotonic_ece": 0.06430224234419485,
+    "isotonic_ipcw_brier": 0.1730669859970958,
+    "fold_c_index_mean": 0.7454662462850769,
+    "fold_c_index_std": 0.021242238336407645,
+    "fold_ds_c_index_mean": 0.7396321589758094,
+    "fold_ds_c_index_std": 0.01820545874530277
+  },
+  "deltas": {
+    "c_index_gain": 0.07548984305700712,
+    "domain_stratified_c_index_gain": 0.07492152770730787,
+    "roc_auc_gain": 0.11184159938485194,
+    "pr_auc_gain": 0.10830266690306978,
+    "ipcw_brier_delta": -0.06576320294481988,
+    "ece_delta_platt": -0.10266230321443573,
+    "ece_delta_isotonic": -0.07198004161163923,
+    "ibs_delta_cox": -0.06740388485478824
+  },
+  "sample_submission_path": "sample_submission_check.csv",
+  "sample_submission_rows": 420
+}
